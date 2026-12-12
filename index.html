@@ -1,33 +1,58 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="1박 얼마 영상에 나온 국내 숙소를 영상 번호·숙소 이름·지역으로 찾아 바로 예약 페이지로 가요."><title>1박 얼마 — 영상 속 숙소 예약 링크</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="1박 얼마 영상에 나온 국내 감성 숙소를 영상 번호·숙소 이름·지역으로 찾아 바로 예약 페이지로 가요.">
+<meta name="theme-color" content="#fbeef0"><title>1박 얼마 | 사진보다 예쁜 국내 감성 숙소</title>
+<meta property="og:title" content="1박 얼마 | 사진보다 예쁜 국내 감성 숙소"><meta property="og:description" content="영상 속 번호로 숙소를 찾아보세요 💗"><meta property="og:image" content="https://roysrose.github.io/1bak/t/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#fffaf0;color:#1d1d1f}
-main{max-width:480px;margin:0 auto;padding:24px 16px 40px}
-h1{font-size:20px;margin:0 0 4px} .sub{color:#666;font-size:13px;margin:0 0 12px}
-.q{width:100%;box-sizing:border-box;font-size:16px;padding:12px 14px;border:2px solid #ffcc00;border-radius:12px;margin:0 0 14px;background:#fff}
-.empty{color:#888;font-size:13px}
-.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;margin:0 0 10px;text-decoration:none;color:inherit}
-.no{font-weight:800;color:#e8a200;min-width:36px;font-size:18px} .body{flex:1;display:flex;flex-direction:column;gap:3px}
-.body small{color:#777;font-size:12px} .go{font-size:13px;font-weight:700;background:#ffcc00;border-radius:999px;padding:7px 12px;white-space:nowrap}
-.note{color:#888;font-size:11px;margin-top:18px;line-height:1.5}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#fbeef0;color:#3a2a2e;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding:20px 18px 48px;position:relative}
+.hand{font-family:"Gamja Flower","Gowun Dodum",cursive}
+.share{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:50%;border:0;background:#f1dfe2;color:#7a5560;font-size:18px;cursor:pointer}
+.top{text-align:center;padding-top:14px}
+.ava{display:inline-flex;width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px rgba(168,85,95,.18);align-items:center;justify-content:center;background:#fff;font-size:44px}
+h1{font-size:25px;margin:16px 0 10px;font-weight:400;letter-spacing:-.3px}
+.intro{font-size:17px;line-height:1.6;margin:0 0 18px;color:#5a4348}
+.qbox{position:relative;margin:0 0 18px}
+.qbox svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);opacity:.45}
+.q{width:100%;font:inherit;font-size:16px;padding:14px 14px 14px 42px;border:1px solid #f0d6db;border-radius:16px;background:#fff;color:#3a2a2e;outline:none}
+.q:focus{border-color:#e48a9a;box-shadow:0 0 0 3px rgba(228,138,154,.18)}
+hr{border:0;border-top:1px solid #d9b9bf;border-bottom:1px solid #d9b9bf;height:4px;margin:0 0 18px}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid transparent;border-radius:18px;padding:10px 12px 10px 10px;margin:0 0 12px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(168,85,95,.07);transition:transform .12s}
+.item:active{transform:scale(.98)}
+.item.new{border-color:#e0485e}
+.th img,.th .ph{display:flex;width:64px;height:64px;border-radius:14px;object-fit:cover;background:#fde6ea;align-items:center;justify-content:center;font-size:26px}
+.body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:center}
+.body b{font-family:"Gamja Flower","Gowun Dodum",cursive;font-weight:400;font-size:19px;line-height:1.3;word-break:keep-all}
+.body small{color:#a08a8f;font-size:11.5px;line-height:1.35;word-break:keep-all}
+.go{color:#c9a9b0;font-size:26px;line-height:1}
+.empty{color:#a08a8f;font-size:14px;text-align:center}
+.note{color:#b39ca1;font-size:11.5px;margin-top:22px;line-height:1.6;text-align:center}
 </style></head><body><main>
-<h1>1박 얼마</h1><p class="sub">영상 번호나 숙소 이름·지역으로 찾아 눌러 주세요</p>
-<input class="q" id="q" type="search" inputmode="search" placeholder="예: 4, 아난티, 부산" autocomplete="off">
+<button class="share" id="share" aria-label="공유하기">↗</button>
+<section class="top"><img class="ava" src="t/avatar.jpg" alt="1박 얼마" width="112" height="112">
+<h1 class="hand">1박 얼마 | 사진보다 예쁜 국내 감성 숙소</h1>
+<p class="intro hand">이번 주말, 누구랑 떠날래요? 💗<br>해외 같은 국내 숙소만 골라 둬요 🌷<br>👇 영상 속 번호로 찾아보세요</p></section>
+<div class="qbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a2a2e" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input class="q" id="q" type="search" inputmode="search" placeholder="번호·숙소 이름·지역 (예: 4, 부산)" autocomplete="off"></div>
+<hr>
 <div id="list">
-<a class="item" data-no="7" data-q="#7 7 한화리조트 설악 쏘라노 본관 강원 속초시 강원특별자치도 속초시 장사동 24-1" href="https://3ha.in/r/1054135" rel="sponsored noopener"><span class="no">#7</span><span class="body"><b>한화리조트 설악 쏘라노 본관</b><small>강원 속초시 · 1박 19만 원대부터 (2027-01-20 기준)</small></span><span class="go">예약 보기</span></a>
-<a class="item" data-no="6" data-q="#6 6 포레스트 리솜 &amp; 레스트리 충북 제천시 충북 제천시 백운면 평동리 707" href="https://3ha.in/r/1053775" rel="sponsored noopener"><span class="no">#6</span><span class="body"><b>포레스트 리솜 &amp; 레스트리</b><small>충북 제천시 · 1박 27만 원대부터 (2027-01-20 기준)</small></span><span class="go">예약 보기</span></a>
-<a class="item" data-no="5" data-q="#5 5 오색그린야드호텔 강원 양양군 강원특별자치도 양양군 서면 오색리 511" href="https://3ha.in/r/1053773" rel="sponsored noopener"><span class="no">#5</span><span class="body"><b>오색그린야드호텔</b><small>강원 양양군 · 1박 13만 원대부터 (2027-01-20 기준)</small></span><span class="go">예약 보기</span></a>
-<a class="item" data-no="4" data-q="#4 4 아난티 앳 부산 코브 부산 기장군 부산 기장군 기장읍 시랑리 704-1" href="https://3ha.in/r/1053770" rel="sponsored noopener"><span class="no">#4</span><span class="body"><b>아난티 앳 부산 코브</b><small>부산 기장군 · 1박 30만 원대부터 (2027-01-20 기준)</small></span><span class="go">예약 보기</span></a>
-<a class="item" data-no="3" data-q="#3 3 켄싱턴리조트 설악밸리 강원 고성군 강원특별자치도 고성군 토성면 신평리 471-9" href="https://3ha.in/r/1053764" rel="sponsored noopener"><span class="no">#3</span><span class="body"><b>켄싱턴리조트 설악밸리</b><small>강원 고성군 · 1박 24만 원대부터 (2027-01-20 기준)</small></span><span class="go">예약 보기</span></a>
-<a class="item" data-no="2" data-q="#2 2 쏠비치 삼척 리조트 강원 삼척시 강원특별자치도 삼척시 갈천동 225" href="https://3ha.in/r/1053761" rel="sponsored noopener"><span class="no">#2</span><span class="body"><b>쏠비치 삼척 리조트</b><small>강원 삼척시 · 1박 17만 원대부터 (2027-01-20 기준)</small></span><span class="go">예약 보기</span></a>
-<a class="item" data-no="1" data-q="#1 1 스탠포드호텔앤리조트 제주 제주 제주시 제주 제주시 애월" href="https://3ha.in/r/1045099" rel="sponsored noopener"><span class="no">#1</span><span class="body"><b>스탠포드호텔앤리조트 제주</b><small>제주 제주시 · 1박 12만 원대부터 (2027-03-10 기준)</small></span><span class="go">예약 보기</span></a>
+<a class="item new" data-no="7" data-q="#7 7 한화리조트 설악 쏘라노 본관 설악산 보면서 수영하는 리조트 강원 속초시 강원특별자치도 속초시 장사동 24-1" href="https://3ha.in/r/1054135" rel="sponsored noopener"><span class="th"><img src="t/7.jpg" alt="" loading="lazy" width="64" height="64"></span><span class="body"><b>7. 💗설악산 보면서 수영하는 리조트</b><small>한화리조트 설악 쏘라노 본관 · 속초 · 1박 19만 원대~ (1/20 기준)</small></span><span class="go" aria-hidden="true">›</span></a>
+<a class="item new" data-no="6" data-q="#6 6 포레스트 리솜 &amp; 레스트리 숲속 스파 리조트, 여기 한국 맞아? 충북 제천시 충북 제천시 백운면 평동리 707" href="https://3ha.in/r/1053775" rel="sponsored noopener"><span class="th"><img src="t/6.jpg" alt="" loading="lazy" width="64" height="64"></span><span class="body"><b>6. 💗숲속 스파 리조트, 여기 한국 맞아?</b><small>포레스트 리솜 &amp; 레스트리 · 제천 · 1박 27만 원대~ (1/20 기준)</small></span><span class="go" aria-hidden="true">›</span></a>
+<a class="item new" data-no="5" data-q="#5 5 오색그린야드호텔 설악산 계곡 속 온천 호텔 강원 양양군 강원특별자치도 양양군 서면 오색리 511" href="https://3ha.in/r/1053773" rel="sponsored noopener"><span class="th"><img src="t/5.jpg" alt="" loading="lazy" width="64" height="64"></span><span class="body"><b>5. 💗설악산 계곡 속 온천 호텔</b><small>오색그린야드호텔 · 양양 · 1박 13만 원대~ (1/20 기준)</small></span><span class="go" aria-hidden="true">›</span></a>
+<a class="item" data-no="4" data-q="#4 4 아난티 앳 부산 코브 해외 아니고 부산 기장 바다 리조트 부산 기장군 부산 기장군 기장읍 시랑리 704-1" href="https://3ha.in/r/1053770" rel="sponsored noopener"><span class="th"><img src="t/4.jpg" alt="" loading="lazy" width="64" height="64"></span><span class="body"><b>4. 💗해외 아니고 부산 기장 바다 리조트</b><small>아난티 앳 부산 코브 · 부산 기장 · 1박 30만 원대~ (1/20 기준)</small></span><span class="go" aria-hidden="true">›</span></a>
+<a class="item" data-no="3" data-q="#3 3 켄싱턴리조트 설악밸리 스위스 아니고 설악산 밑 숲속 리조트 강원 고성군 강원특별자치도 고성군 토성면 신평리 471-9" href="https://3ha.in/r/1053764" rel="sponsored noopener"><span class="th"><img src="t/3.jpg" alt="" loading="lazy" width="64" height="64"></span><span class="body"><b>3. 💗스위스 아니고 설악산 밑 숲속 리조트</b><small>켄싱턴리조트 설악밸리 · 고성 · 1박 24만 원대~ (1/20 기준)</small></span><span class="go" aria-hidden="true">›</span></a>
+<a class="item" data-no="2" data-q="#2 2 쏠비치 삼척 리조트 그리스 아니고 삼척, 산토리니 감성 리조트 강원 삼척시 강원특별자치도 삼척시 갈천동 225" href="https://3ha.in/r/1053761" rel="sponsored noopener"><span class="th"><img src="t/2.jpg" alt="" loading="lazy" width="64" height="64"></span><span class="body"><b>2. 💗그리스 아니고 삼척, 산토리니 감성 리조트</b><small>쏠비치 삼척 리조트 · 삼척 · 1박 17만 원대~ (1/20 기준)</small></span><span class="go" aria-hidden="true">›</span></a>
+<a class="item" data-no="1" data-q="#1 1 스탠포드호텔앤리조트 제주 제주 애월 바다 앞 오션뷰 리조트 제주 제주시 제주 제주시 애월" href="https://3ha.in/r/1045099" rel="sponsored noopener"><span class="th"><img src="t/1.jpg" alt="" loading="lazy" width="64" height="64"></span><span class="body"><b>1. 💗제주 애월 바다 앞 오션뷰 리조트</b><small>스탠포드호텔앤리조트 제주 · 제주 애월 · 1박 12만 원대~ (3/10 기준)</small></span><span class="go" aria-hidden="true">›</span></a>
 </div>
-<p class="empty" id="none" hidden>찾는 숙소가 없어요. 번호를 다시 확인해 주세요</p>
-<p class="note">가격은 표시한 날짜·성인 2인·최저가 객실 기준이고 날짜와 객실에 따라 달라져요.</p>
+<p class="empty" id="none" hidden>찾는 숙소가 없어요 🥲 영상 속 번호를 다시 확인해 주세요</p>
+<p class="note">가격은 적어 둔 날짜·성인 2인·가장 싼 객실 기준이에요.<br>날짜와 객실에 따라 달라질 수 있어요.</p>
 </main>
 <script>
 (function(){var q=document.getElementById('q'),items=[].slice.call(document.querySelectorAll('.item')),none=document.getElementById('none');
-function f(){var v=q.value.trim().toLowerCase().replace(/^#/,''),n=0;items.forEach(function(a){var hit=!v||(/^\d+$/.test(v)?a.dataset.no===v:a.dataset.q.indexOf(v)>=0);a.style.display=hit?'':'none';if(hit)n++;});none.hidden=n>0;}
-q.addEventListener('input',f);var h=(location.hash||'').replace('#','');if(h){q.value=decodeURIComponent(h);f();}})();
+function f(){var v=q.value.trim().toLowerCase().replace(/^#/,'').replace(/번$/,''),n=0;items.forEach(function(a){var hit=!v||(/^\d+$/.test(v)?a.dataset.no===v:a.dataset.q.indexOf(v)>=0);a.style.display=hit?'':'none';if(hit)n++;});none.hidden=n>0;}
+q.addEventListener('input',f);var h=(location.hash||'').replace('#','');if(h){q.value=decodeURIComponent(h);f();}
+document.getElementById('share').addEventListener('click',function(){var d={title:document.title,url:location.href.split('#')[0]};if(navigator.share){navigator.share(d).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){alert('링크를 복사했어요 💗');});}});})();
 </script></body></html>
